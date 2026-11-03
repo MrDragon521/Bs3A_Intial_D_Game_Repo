@@ -1259,7 +1259,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 2
+    m_Stiffness: 1
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1299,7 +1299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Wheel
   mesh: {fileID: 1750805355}
   collider: {fileID: 0}
-  axel: 0
+  axel: 1
 --- !u!1 &1095825500
 GameObject:
   m_ObjectHideFlags: 0
@@ -1348,7 +1348,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Wheel
   mesh: {fileID: 624220711}
   collider: {fileID: 0}
-  axel: 0
+  axel: 1
 --- !u!146 &1095825503
 WheelCollider:
   m_ObjectHideFlags: 0
@@ -1378,7 +1378,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 2
+    m_Stiffness: 1
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1839,7 +1839,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 2
+    m_Stiffness: 1
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2194,6 +2194,10 @@ PrefabInstance:
       value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
+      propertyPath: fwdAcc
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: revAcc
       value: 60
       objectReference: {fileID: 0}
@@ -2201,6 +2205,14 @@ PrefabInstance:
       propertyPath: backEnd
       value: 
       objectReference: {fileID: 422770853}
+    - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
+      propertyPath: brakeForce
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
+      propertyPath: maxSteerAngle
+      value: 40
+      objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.size
       value: 2
@@ -2223,27 +2235,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[0].time
-      value: 0.00000021094456
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[1].time
-      value: 80.03698
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[0].value
-      value: 50.01114
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[1].value
-      value: 15.028791
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[0].inSlope
-      value: -0.44879407
+      value: 0.0007019031
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[1].inSlope
-      value: 0.27418008
+      value: -0.018152585
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[0].inWeight
@@ -2251,19 +2263,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[0].outSlope
-      value: -0.44879407
+      value: 0.0007019031
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[1].inWeight
-      value: 0.12576097
+      value: 0.07762079
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[1].outSlope
-      value: 0.27418008
+      value: -0.018152585
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[0].outWeight
-      value: 0.09116288
+      value: 0.04741856
       objectReference: {fileID: 0}
     - target: {fileID: 7181817079179358227, guid: a8141903b324b4341a915c913c77580f, type: 3}
       propertyPath: steeringCurve.m_Curve.Array.data[0].tangentMode
@@ -2635,7 +2647,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 2
+    m_Stiffness: 1
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
