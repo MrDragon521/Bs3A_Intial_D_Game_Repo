@@ -15,5 +15,5 @@ public struct SystemEvents
     public Action<float> OnWheelDrive;
     public Action<float> OnWheelAngle;
     public Action<float> OnWheelBrake;
-    public Action<float, float> OnWheelFriction;
+    public Action<WheelFrictionCurve, WheelFrictionCurve> OnWheelFriction;
 }

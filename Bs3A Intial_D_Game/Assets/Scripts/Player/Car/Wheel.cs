@@ -16,6 +16,7 @@ public class Wheel : SystemManager
 
     protected override void Awake()
     {
+        base.Awake();
         collider = GetComponent<WheelCollider>();
     }
 
@@ -36,6 +37,22 @@ public class Wheel : SystemManager
 
     }
 
+    private void OnDisable()
+    {
+        player.ID.events.OnWheelBrake -= WheelBrake;
+        player.ID.events.OnWheelFriction -= WheelFriction;
+
+        if (axel == Axel.Reer)
+        {
+            player.ID.events.OnWheelDrive -= WheelDrive;
+        }
+
+        if (axel == Axel.Front)
+        {
+            player.ID.events.OnWheelAngle -= WheelAngle;
+        }
+    }
+
     private void WheelDrive(float vectorDir)
     {
         collider.motorTorque = vectorDir;
@@ -51,9 +68,9 @@ public class Wheel : SystemManager
         collider.brakeTorque = force;
     }
 
-    private void WheelFriction(float sFriction, float fFriction)
+    private void WheelFriction(WheelFrictionCurve sFriction, WheelFrictionCurve fFriction)
     {
-        //collider.sidewaysFriction = sFriction;
-        //collider.forwardFriction = fFriction;
+        collider.sidewaysFriction = sFriction;
+        collider.forwardFriction = fFriction;
     }
 }

@@ -8,7 +8,6 @@ public class InputController : SystemManager
     private void OnThrottle(InputValue value)
     {
         player.ID.events.OnThrottleInput?.Invoke(value.Get<float>());
-        Debug.Log(value.Get<float>());
     }
 
     private void OnSteer(InputValue value)
@@ -19,7 +18,6 @@ public class InputController : SystemManager
     private void OnBrake(InputValue value)
     {
         player.ID.events.OnBrakeInput?.Invoke(value.Get<float>());
-        Debug.Log(value.Get<float>());
     }
 
     private void OnDrift(InputValue value)

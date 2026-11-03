@@ -6,19 +6,6 @@ using static CarMovement;
 
 public class CarMovement : SystemManager
 {
-    public enum Axel
-    {
-        Front,
-        Reer
-    }
-
-    [Serializable]
-    public struct Wheel
-    {
-        public GameObject wheelModel;
-        public WheelCollider wheelCollider;
-        public Axel axel;
-    }
 
     public float fwdAcc = 60f;
     public float revAcc = 40f;
@@ -37,9 +24,7 @@ public class CarMovement : SystemManager
     public AnimationCurve steeringCurve;
     private float steeringAngle;
 
-    public List<Wheel> wheels;
-
-    private float accerlerationInput;
+    private float gasInput;
     private float steerInput;
 
     public Transform backEnd;
@@ -52,10 +37,10 @@ public class CarMovement : SystemManager
     protected override void Awake()
     {
         base.Awake();
-        rb = GetComponentInChildren<Rigidbody>();
+        rb = GetComponent<Rigidbody>();
 
-        fFBase = wheels[0].wheelCollider.forwardFriction;
-        sFBase = wheels[0].wheelCollider.sidewaysFriction;
+        //fFBase = wheels[0].wheelCollider.forwardFriction;
+        //sFBase = wheels[0].wheelCollider.sidewaysFriction;
     }
 
 
@@ -81,10 +66,6 @@ public class CarMovement : SystemManager
         Drive();
         Steer();
         RotImpulse();
-        //ArcadeDrift();
-
-
-        //Test();
     }
 
     private void Update()
@@ -94,7 +75,7 @@ public class CarMovement : SystemManager
 
     private void Throttle(float dir)
     {
-        accerlerationInput = dir;
+        gasInput = dir;
     }
 
     private void Turn(float dir)
@@ -109,18 +90,12 @@ public class CarMovement : SystemManager
 
     private float Accerlerate()
     {
-        accerleration = accerlerationInput > 0f ? fwdAcc : revAcc;
+        accerleration = gasInput > 0f ? fwdAcc : revAcc;
         return Mathf.Lerp(rb.linearVelocity.magnitude, maxAccerleration, accerleration);
     }
     private void Drive()
     {
-        foreach(var wheel in wheels)
-        {
-            if (wheel.axel == Axel.Reer)
-            {
-                wheel.wheelCollider.motorTorque = accerlerationInput * Accerlerate() * maxAccerleration * Time.deltaTime;
-            }
-        }
+        player.ID.events.OnWheelDrive?.Invoke(gasInput * Accerlerate() * maxAccerleration * Time.deltaTime);
     }
 
     private void Steer()
@@ -129,51 +104,33 @@ public class CarMovement : SystemManager
         float _steerAngle = steerInput * steeringCurve.Evaluate(speed);
         //float _steerAngle = steerInput * turnSens * maxSteerAngle;
 
-        _steerAngle += Vector3.SignedAngle(transform.forward, rb.linearVelocity + transform.forward, Vector3.up);
-        //_steerAngle = Mathf.Clamp(_steerAngle, -90f, 90f);
+        _steerAngle += Vector3.SignedAngle(transform.forward * gasInput, rb.linearVelocity + transform.forward * gasInput,Vector3.up);
+        _steerAngle = Mathf.Clamp(_steerAngle, -90f, 90f);
         Debug.Log("steer angle = " + _steerAngle);
 
-        foreach (var wheel in wheels)
-        {
-            if (wheel.axel == Axel.Front)
-            {
-                wheel.wheelCollider.steerAngle = _steerAngle;
-                //wheel.wheelCollider.steerAngle = Mathf.Lerp(wheel.wheelCollider.steerAngle, _steerAngle, 0.6f);
-            }
-        }
+        //Mathf.Lerp(wheel.wheelCollider.steerAngle, _steerAngle, 0.6f);
+        player.ID.events.OnWheelAngle?.Invoke(_steerAngle);
     }
 
     private void ToggleGrip(float active)
     {
-
-        Debug.Log("drifting yes yes");
         WheelFrictionCurve fwdFriction = fFBase;
         WheelFrictionCurve sideFriction = sFBase;
 
         fwdFriction.stiffness = driftStiffness;
         sideFriction.stiffness = driftStiffness;
 
-        foreach (var wheel in wheels)
-        {
-            if (wheel.axel == Axel.Front)
-            {
-                wheel.wheelCollider.forwardFriction = active == 1f ? fwdFriction : fFBase;
-                wheel.wheelCollider.sidewaysFriction = active == 1f ? sideFriction : sFBase;
-            }
-        }
+        player.ID.events.OnWheelFriction?.Invoke(active == 1f ? fwdFriction : fFBase, active == 1f ? sideFriction : sFBase);
     }
 
     private void Brake(float active)
     {
-        foreach (var wheel in wheels)
-        {
-            wheel.wheelCollider.brakeTorque = 300 * brakeForce * Time.deltaTime * active;
-        }
+        player.ID.events.OnWheelBrake?.Invoke(300 * brakeForce * Time.deltaTime * active);
     }
 
     private void RotImpulse()
     {
-        Vector3 impDir = transform.right * steerInput * 0.2f * accerlerationInput;
+        Vector3 impDir = transform.right * steerInput * 0.2f * gasInput;
         rb.AddForce(impDir, ForceMode.VelocityChange);
     }
 }
