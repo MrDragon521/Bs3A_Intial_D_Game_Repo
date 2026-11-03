@@ -21,4 +21,9 @@ public class InputController : SystemManager
         player.ID.events.OnBrakeInput?.Invoke(value.Get<float>());
         Debug.Log(value.Get<float>());
     }
+
+    private void OnDrift(InputValue value)
+    {
+        player.ID.events.OnDriftInput?.Invoke(value.Get<float>());
+    }
 }
