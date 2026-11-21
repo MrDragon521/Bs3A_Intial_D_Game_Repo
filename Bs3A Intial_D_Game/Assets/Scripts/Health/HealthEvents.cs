@@ -5,7 +5,11 @@ using System;
 
 public struct HealthEvents
 {
-    public Action<int> OnDamageEvent;
-    public Action<int> OnHealEvent;
-    public Action OnDeathEvent;
+    public Action<int> OnSetHealthBar;
+    public Action<int> OnSetMaxHealthBar;
+
+    public Action<int> OnDamage;
+    public Action<int> OnSetHealth;
+    public Action<int> OnAddHealth;
+    public Action OnDeath;
 }

@@ -1,51 +1,40 @@
-using UnityEditor.PackageManager;
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
 
-public class Health : HealthManager
+public class Health : MonoBehaviour
 {
+    public HealthInfo ID;
+    public int currentHealth;
 
-    protected int curHealth;
-    public int maxHealth = 1;
-
-    void OnEnable()
+    private void Awake()
     {
-        curHealth = maxHealth;
-
-        events.OnDamageEvent += Damage;
-        events.OnHealEvent += Heal;
+        currentHealth = ID.startHealth;
     }
 
-    public void Damage(int dmg)
+    private void OnEnable()
     {
-        curHealth -= dmg;
-        UpdateHealth();
-        CheckHealth();
+        ID.events.OnDamage += Damage;
     }
 
-    public void Heal(int heal)
+    private void Start()
     {
-        curHealth += heal;
+        ID.events.OnSetMaxHealthBar?.Invoke(ID.maxHealth);
+        ID.events.OnSetHealthBar?.Invoke(currentHealth);
+    }
 
-        if (curHealth > maxHealth)
+    private void Damage(int dmg)
+    {
+        currentHealth -= dmg;
+        CheckHealth(currentHealth);
+        ID.events.OnSetHealthBar?.Invoke(currentHealth);
+    }
+
+    private void CheckHealth(int health)
+    {
+        Debug.Log("Current Health = " + currentHealth);
+        if (health <= 0)
         {
-            curHealth = maxHealth;
+            Debug.Log("DEAD!");
+            ID.events.OnDeath?.Invoke();
         }
-    }
-
-    private void CheckHealth()
-    {
-        if (curHealth <= 0)
-        {
-            events.OnDeathEvent?.Invoke();
-        }
-
-    }
-
-    private void UpdateHealth()
-    {
-        Debug.Log("Health = " + curHealth);
     }
 }
-//events.OnMoveInput += SetInputDir;
-//player.ID.events.OnMoveInput?.Invoke(value.Get<Vector2>());
