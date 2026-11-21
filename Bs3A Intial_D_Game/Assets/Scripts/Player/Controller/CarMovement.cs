@@ -86,6 +86,7 @@ public class CarMovement : SystemManager
     private void currentSpeed()
     {
         speed = rb.linearVelocity.magnitude;
+        player.currentSpeed = speed;
     }
 
     private float Accerlerate()
@@ -106,7 +107,7 @@ public class CarMovement : SystemManager
 
         _steerAngle += Vector3.SignedAngle(transform.forward * gasInput, rb.linearVelocity + transform.forward * gasInput,Vector3.up);
         _steerAngle = Mathf.Clamp(_steerAngle, -90f, 90f);
-        Debug.Log("steer angle = " + _steerAngle);
+        //Debug.Log("steer angle = " + _steerAngle);
 
         //Mathf.Lerp(wheel.wheelCollider.steerAngle, _steerAngle, 0.6f);
         player.ID.events.OnWheelAngle?.Invoke(_steerAngle);
