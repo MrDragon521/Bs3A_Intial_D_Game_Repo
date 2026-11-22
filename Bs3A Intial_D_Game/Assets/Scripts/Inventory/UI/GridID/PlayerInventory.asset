@@ -16,5 +16,9 @@ MonoBehaviour:
   tileHeight: 32
   gridWidth: 10
   gridHeight: 10
-  startItems: []
-  prefab: {fileID: 0}
+  startItems:
+  - {fileID: 11400000, guid: 638e9cfd8f0077146b338d77ed24209e, type: 2}
+  - {fileID: 11400000, guid: 638e9cfd8f0077146b338d77ed24209e, type: 2}
+  - {fileID: 11400000, guid: 74b7da44d57741342b3e29a047c32c33, type: 2}
+  - {fileID: 11400000, guid: 74b7da44d57741342b3e29a047c32c33, type: 2}
+  prefab: {fileID: 903719995910328022, guid: 3ac4d9e3b3367d94682d7735f167b56f, type: 3}

@@ -1,13 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Item : InventoryManager
+public class Item : MonoBehaviour
 {
     public ItemData itemData;
 
     public Vector2Int onGridPos;
 
-    public void Set(ItemData newData)
+    private Inventory inventory;
+
+    public void Set(ItemData newData, Inventory inventory)
     {
         this.itemData = newData;
 

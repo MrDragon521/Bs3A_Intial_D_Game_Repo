@@ -18,15 +18,20 @@ public class ItemGrid : InventoryManager
         base.Awake();
 
         rectTransform = GetComponent<RectTransform>();
-        Init(inventory.id.gridWidth, inventory.id.gridHeight);
+    }
+
+    private void OnEnable()
+    {
+        Debug.Log(inventory);
+        InitializeGrid(inventory.id.gridWidth, inventory.id.gridHeight);
     }
 
     private void Start()
     {
-        InitializeGrid();
+        InitializeItems();
     }
 
-    private void Init(int width, int height)
+    private void InitializeGrid(int width, int height)
     {
         itemSlots = new Item[width, height];
         Vector2 size = new Vector2(width * inventory.id.tileWidth, height * inventory.id.tileHeight);
@@ -146,12 +151,12 @@ public class ItemGrid : InventoryManager
         return true;
     }
 
-    private void InitializeGrid()
+    private void InitializeItems()
     {
         for (int i = 0; i < inventory.id.startItems.Count; i++)
         {
             Item cur = SpawnItem(inventory.id.prefab);
-            cur.Set(inventory.id.startItems[i]);
+            cur.Set(inventory.id.startItems[i], inventory);
             PlaceItem(cur, i, 0, ref tempOverlapItem);
         }
     }

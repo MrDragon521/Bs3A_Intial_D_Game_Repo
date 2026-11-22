@@ -437,66 +437,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1 &445521664
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 445521666}
-  - component: {fileID: 445521667}
-  - component: {fileID: 445521665}
-  m_Layer: 0
-  m_Name: CarTrunk
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &445521665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 445521664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f3678ef39ca4e24f9a9f3c7b6efbfb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  columns: 3
-  cellSize: {x: 1, y: 1}
-  spacing: {x: 1, y: 1}
---- !u!4 &445521666
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 445521664}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &445521667
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 445521664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48b68a1fa1e23bb4db81e1882e0baf6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
 --- !u!1 &489672343
 GameObject:
   m_ObjectHideFlags: 0
@@ -508,6 +448,7 @@ GameObject:
   - component: {fileID: 489672344}
   - component: {fileID: 489672347}
   - component: {fileID: 489672346}
+  - component: {fileID: 489672349}
   - component: {fileID: 489672345}
   - component: {fileID: 489672348}
   m_Layer: 5
@@ -548,14 +489,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54455b66f2c28b74ba1850bd89ed40b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  gridWidth: 10
-  gridHeight: 10
-  startItems:
-  - {fileID: 11400000, guid: 638e9cfd8f0077146b338d77ed24209e, type: 2}
-  - {fileID: 11400000, guid: 638e9cfd8f0077146b338d77ed24209e, type: 2}
-  - {fileID: 11400000, guid: 74b7da44d57741342b3e29a047c32c33, type: 2}
-  - {fileID: 11400000, guid: 74b7da44d57741342b3e29a047c32c33, type: 2}
-  prefab: {fileID: 903719995910328022, guid: 3ac4d9e3b3367d94682d7735f167b56f, type: 3}
+  inventory: {fileID: 0}
 --- !u!114 &489672346
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -606,6 +540,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e9b58e594e7135469bfa83cd79f0ae4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  inventory: {fileID: 0}
+  itemGrid: {fileID: 0}
+--- !u!114 &489672349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489672343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67e4fafe1a8a0374ba884b15486db9d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  id: {fileID: 11400000, guid: fba204be50fffb24aa22dd265da95bf9, type: 2}
+  selectedItem: {fileID: 0}
+  overlapItem: {fileID: 0}
 --- !u!1 &1246528307
 GameObject:
   m_ObjectHideFlags: 0
@@ -638,6 +589,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   ID: {fileID: 11400000, guid: 1b65057ff758fc047b8b9aa059913368, type: 2}
+  currentSpeed: 0
 --- !u!114 &1246528309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -681,6 +633,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryController
   selectedItemGrid: {fileID: 0}
+  inventory: {fileID: 489672349}
 --- !u!4 &1246528311
 Transform:
   m_ObjectHideFlags: 0
@@ -829,7 +782,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1564957817}
-  - {fileID: 445521666}
   - {fileID: 333155909}
   - {fileID: 4015344}
   - {fileID: 1246528311}

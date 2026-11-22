@@ -3,17 +3,28 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 
-public class InventoryController : InventoryManager
+public class InventoryController : MonoBehaviour
 {
-    [HideInInspector]
+    //[HideInInspector]
     public ItemGrid selectedItemGrid;
 
+    public Inventory inventory;
 
     private Vector2 cursorPos;
     private RectTransform tileTransform;
 
     private Item selectedItem;
     private Item overlapItem;
+
+    private void Awake()
+    {
+
+    }
+
+    private void OnEnable()
+    {
+        inventory.id.iEvents.OnSetActiveGrid += SetGrid;
+    }
 
     private void Update()
     {

@@ -8,6 +8,8 @@ public class Inventory : MonoBehaviour
     public Item selectedItem;
     public Item overlapItem;
 
+    private Item[,] itemSlots;
+
     private ItemGrid grid;
 
     private void Awake()
