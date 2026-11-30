@@ -5,8 +5,8 @@ using TMPro;
 public class HealthBar : MonoBehaviour
 {
     [SerializeField] Health health;
-    public Slider healthBar;
-    public TextMeshProUGUI healthBarText;
+    private Slider healthBar;
+    private TextMeshProUGUI healthBarText;
 
     private int maxHealth;
     private int currentHealth;
@@ -14,7 +14,8 @@ public class HealthBar : MonoBehaviour
 
     private void Awake()
     {
-
+        healthBar = GetComponent<Slider>();
+        healthBarText = GetComponentInChildren<TextMeshProUGUI>();
     }
 
     private void OnEnable()

@@ -3,12 +3,12 @@ using UnityEngine.EventSystems;
 
 public class Inventory : MonoBehaviour
 {
+    public Player owner;
+
     public InventoryData id;
 
     public Item selectedItem;
     public Item overlapItem;
-
-    private Item[,] itemSlots;
 
     private ItemGrid grid;
 

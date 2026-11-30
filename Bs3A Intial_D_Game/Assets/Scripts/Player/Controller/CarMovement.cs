@@ -6,7 +6,7 @@ using static CarMovement;
 
 public class CarMovement : SystemManager
 {
-
+    public Wheel[] wheels;
     public float fwdAcc = 60f;
     public float revAcc = 40f;
     private float accerleration;
@@ -31,16 +31,16 @@ public class CarMovement : SystemManager
     private float isDrift;
 
     private Rigidbody rb;
-    private WheelFrictionCurve fFBase;
-    private WheelFrictionCurve sFBase;
+    public WheelFrictionCurve fFBase;
+    public WheelFrictionCurve sFBase;
 
     protected override void Awake()
     {
         base.Awake();
         rb = GetComponent<Rigidbody>();
 
-        //fFBase = wheels[0].wheelCollider.forwardFriction;
-        //sFBase = wheels[0].wheelCollider.sidewaysFriction;
+        fFBase = wheels[0].wheelCollider.forwardFriction;
+        sFBase = wheels[0].wheelCollider.sidewaysFriction;
     }
 
 
@@ -70,49 +70,53 @@ public class CarMovement : SystemManager
 
     private void Update()
     {
-        currentSpeed();
+        CurrentSpeed();
     }
 
+    // sets the gasInput for the direction of the car
     private void Throttle(float dir)
     {
         gasInput = dir;
     }
 
+    // sets the steerInput for steering
     private void Turn(float dir)
     {
         steerInput = dir;
     }
 
-    private void currentSpeed()
+    // gets the current speed and sets it in the player
+    private void CurrentSpeed()
     {
         speed = rb.linearVelocity.magnitude;
         player.currentSpeed = speed;
     }
 
+    // calculates the accerleration
     private float Accerlerate()
     {
         accerleration = gasInput > 0f ? fwdAcc : revAcc;
         return Mathf.Lerp(rb.linearVelocity.magnitude, maxAccerleration, accerleration);
     }
+
+    // calculates the speed for the wheels to rotate at
     private void Drive()
     {
         player.ID.events.OnWheelDrive?.Invoke(gasInput * Accerlerate() * maxAccerleration * Time.deltaTime);
     }
 
+    // calculates the direction to steer in
     private void Steer()
     {
-
         float _steerAngle = steerInput * steeringCurve.Evaluate(speed);
-        //float _steerAngle = steerInput * turnSens * maxSteerAngle;
 
         _steerAngle += Vector3.SignedAngle(transform.forward * gasInput, rb.linearVelocity + transform.forward * gasInput,Vector3.up);
         _steerAngle = Mathf.Clamp(_steerAngle, -90f, 90f);
-        //Debug.Log("steer angle = " + _steerAngle);
 
-        //Mathf.Lerp(wheel.wheelCollider.steerAngle, _steerAngle, 0.6f);
         player.ID.events.OnWheelAngle?.Invoke(_steerAngle);
     }
 
+    // toggles the grip of the car
     private void ToggleGrip(float active)
     {
         WheelFrictionCurve fwdFriction = fFBase;
@@ -121,9 +125,16 @@ public class CarMovement : SystemManager
         fwdFriction.stiffness = driftStiffness;
         sideFriction.stiffness = driftStiffness;
 
-        player.ID.events.OnWheelFriction?.Invoke(active == 1f ? fwdFriction : fFBase, active == 1f ? sideFriction : sFBase);
+        if (active == 1f)
+        { player.ID.events.OnWheelFriction?.Invoke(sideFriction, fwdFriction); return; }
+
+        else 
+        { player.ID.events.OnWheelFriction?.Invoke(sFBase, fFBase); return; }
+
+        //player.ID.events.OnWheelFriction?.Invoke(active == 1f ? fwdFriction : fFBase, active == 1f ? sideFriction : sFBase);
     }
 
+    // stops the car
     private void Brake(float active)
     {
         player.ID.events.OnWheelBrake?.Invoke(300 * brakeForce * Time.deltaTime * active);

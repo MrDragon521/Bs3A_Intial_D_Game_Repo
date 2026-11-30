@@ -4,7 +4,7 @@ using System;
 public class Wheel : SystemManager
 {
     public GameObject mesh;
-    public WheelCollider collider;
+    public WheelCollider wheelCollider;
 
     public enum Axel
     {
@@ -17,7 +17,7 @@ public class Wheel : SystemManager
     protected override void Awake()
     {
         base.Awake();
-        collider = GetComponent<WheelCollider>();
+        wheelCollider = GetComponent<WheelCollider>();
     }
 
     private void OnEnable()
@@ -55,22 +55,23 @@ public class Wheel : SystemManager
 
     private void WheelDrive(float vectorDir)
     {
-        collider.motorTorque = vectorDir;
+        GetComponent<WheelCollider>().motorTorque = vectorDir;
     }
 
     private void WheelAngle(float angle)
     {
-        collider.steerAngle = angle;
+        GetComponent<WheelCollider>().steerAngle = angle;
     }
 
     private void WheelBrake(float force)
     {
-        collider.brakeTorque = force;
+        GetComponent<WheelCollider>().brakeTorque = force;
     }
 
     private void WheelFriction(WheelFrictionCurve sFriction, WheelFrictionCurve fFriction)
     {
-        collider.sidewaysFriction = sFriction;
-        collider.forwardFriction = fFriction;
+        Debug.Log("worky");
+        GetComponent<WheelCollider>().sidewaysFriction = sFriction;
+        GetComponent<WheelCollider>().forwardFriction = fFriction;
     }
 }

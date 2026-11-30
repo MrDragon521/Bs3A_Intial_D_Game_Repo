@@ -1,13 +1,12 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
+using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class ItemGrid : InventoryManager
 {
     private Vector2 posOnGrid = new Vector2();
     private Vector2Int tileGridPos = new Vector2Int();
-
-    private Item[,] itemSlots;
 
     private Item tempOverlapItem;
 
@@ -33,7 +32,7 @@ public class ItemGrid : InventoryManager
 
     private void InitializeGrid(int width, int height)
     {
-        itemSlots = new Item[width, height];
+        Player.itemSlots = new Item[width, height];
         Vector2 size = new Vector2(width * inventory.id.tileWidth, height * inventory.id.tileHeight);
         rectTransform.sizeDelta = size;
     }
@@ -51,7 +50,7 @@ public class ItemGrid : InventoryManager
 
     public Item PickUpItem(int x, int y)
     {
-        Item selected = itemSlots[x, y];
+        Item selected = Player.itemSlots[x, y];
 
         if (selected == null) { return null; }
 
@@ -80,7 +79,7 @@ public class ItemGrid : InventoryManager
         RectTransform rTransform = pItem.GetComponent<RectTransform>();
         rTransform.SetParent(this.rectTransform);
 
-        itemSlots[x, y] = pItem;
+        Player.itemSlots[x, y] = pItem;
 
         SetTileItem(pItem, pItem.itemData.tileSize, new Vector2Int(x,y));
 
@@ -102,14 +101,14 @@ public class ItemGrid : InventoryManager
         {
             for (int y = 0; y < tileSize.y; y++)
             {
-                if (itemSlots[pos.x + x, pos.y + y] != null)
+                if (Player.itemSlots[pos.x + x, pos.y + y] != null)
                 {
                     if (overlapItem == null)
                     {
-                        overlapItem = itemSlots[pos.x + x, pos.y + y];
+                        overlapItem = Player.itemSlots[pos.x + x, pos.y + y];
                     }
-
-                    else if (overlapItem != itemSlots[pos.x + x, pos.y + y])
+                        
+                    else if (overlapItem != Player.itemSlots[pos.x + x, pos.y + y])
                         {
                             return false;
                         }
@@ -125,7 +124,7 @@ public class ItemGrid : InventoryManager
         {
             for (int y = 0; y < tileSize.y; y++)
             {
-                itemSlots[gridTile.x + x, gridTile.y + y] = item;
+                Player.itemSlots[gridTile.x + x, gridTile.y + y] = item;
             }
         }
     }

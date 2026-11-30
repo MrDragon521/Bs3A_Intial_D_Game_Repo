@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88d67ab5a734376498845d2f2555df69, type: 3}
   m_Name: PlayerInventory
   m_EditorClassIdentifier: Assembly-CSharp::InventoryData
-  tileWidth: 32
-  tileHeight: 32
-  gridWidth: 10
-  gridHeight: 10
+  tileWidth: 192
+  tileHeight: 192
+  gridWidth: 5
+  gridHeight: 5
   startItems:
   - {fileID: 11400000, guid: 638e9cfd8f0077146b338d77ed24209e, type: 2}
   - {fileID: 11400000, guid: 638e9cfd8f0077146b338d77ed24209e, type: 2}
