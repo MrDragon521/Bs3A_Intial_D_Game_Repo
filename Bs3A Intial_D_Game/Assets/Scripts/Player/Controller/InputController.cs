@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(PlayerInput))]
 public class InputController : SystemManager
 {
-    // Recieve Input from Player
+    // Recieve Input from USER
 
     private void OnThrottle(InputValue value)
     {

@@ -2,9 +2,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+[RequireComponent(typeof(Slider))]
 public class HealthBar : MonoBehaviour
 {
-    [SerializeField] Health health;
+    public Health health;
     private Slider healthBar;
     private TextMeshProUGUI healthBarText;
 
@@ -23,7 +24,13 @@ public class HealthBar : MonoBehaviour
         health.ID.events.OnSetHealthBar += SetHealthBar;
         health.ID.events.OnSetMaxHealthBar += SetMaxHealth;
     }
-    
+
+    private void OnDisable()
+    {
+        health.ID.events.OnSetHealthBar -= SetHealthBar;
+        health.ID.events.OnSetMaxHealthBar -= SetMaxHealth;
+    }
+
     private void SetMaxHealth(int mHealth)
     {
         maxHealth = mHealth;

@@ -10,6 +10,7 @@ public class UIStateManager : StateManager
     protected override void PackingState()
     {
         SetUI(packingUI, true);
+        SetUI(drivingUI, false);
         SetUI(paymentUI, false);
     }
 

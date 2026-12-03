@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Health))]
 public class CrashDamage : SystemManager
 {
     public int damage = 2;

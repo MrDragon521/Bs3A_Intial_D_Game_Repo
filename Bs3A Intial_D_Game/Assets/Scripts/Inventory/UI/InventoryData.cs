@@ -6,7 +6,7 @@ using System;
 [CreateAssetMenu(fileName = "InventoryData", menuName = "Scriptable Objects/InventoryData")]
 public class InventoryData : ScriptableObject
 {
-    public InventoryEvents iEvents;
+    public InventoryEvents events;
 
     public float tileWidth = 32f;
     public float tileHeight = 32f;

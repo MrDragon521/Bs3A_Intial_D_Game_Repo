@@ -13,16 +13,18 @@ public class CarFollowCam : MonoBehaviour
 
     void FixedUpdate()
     {
-        distance = Vector3.Distance(transform.position, trackPos.position * smoothness);
-
-        transform.position = Vector3.Lerp(transform.position, trackPos.position, (distance) * Time.deltaTime);
-        transform.LookAt(new Vector3(focusPoint.transform.position.x, focusPoint.transform.position.y + angleHeight, focusPoint.transform.position.z));
+        FollowCar();
+        LookAtCar();
     }
-
 
     private void FollowCar()
     {
-        float d = Vector3.Distance(transform.position, trackPos.position);
-        transform.position = trackPos.forward * d;
+        distance = Vector3.Distance(transform.position, trackPos.position * smoothness);
+        transform.position = Vector3.Lerp(transform.position, trackPos.position, (distance) * Time.deltaTime);
+    }
+
+    private void LookAtCar()
+    {
+        transform.LookAt(new Vector3(focusPoint.transform.position.x, focusPoint.transform.position.y + angleHeight, focusPoint.transform.position.z));
     }
 }

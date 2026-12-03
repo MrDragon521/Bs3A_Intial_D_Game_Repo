@@ -21,19 +21,14 @@ public class ItemGrid : InventoryManager
 
     private void OnEnable()
     {
-        Debug.Log(inventory);
-        InitializeGrid(inventory.id.gridWidth, inventory.id.gridHeight);
-    }
-
-    private void Start()
-    {
+        InitializeGrid(inventory.ID.gridWidth, inventory.ID.gridHeight);
         InitializeItems();
     }
 
     private void InitializeGrid(int width, int height)
     {
-        Player.itemSlots = new Item[width, height];
-        Vector2 size = new Vector2(width * inventory.id.tileWidth, height * inventory.id.tileHeight);
+        inventory.itemSlots = new Item[width, height];
+        Vector2 size = new Vector2(width * inventory.ID.tileWidth, height * inventory.ID.tileHeight);
         rectTransform.sizeDelta = size;
     }
 
@@ -42,15 +37,15 @@ public class ItemGrid : InventoryManager
         posOnGrid.x = mousePos.x - rectTransform.position.x;
         posOnGrid.y = rectTransform.position.y - mousePos.y;
 
-        tileGridPos.x = (int)(posOnGrid.x / inventory.id.tileWidth);
-        tileGridPos.y = (int)(posOnGrid.y / inventory.id.tileHeight);
+        tileGridPos.x = (int)(posOnGrid.x / inventory.ID.tileWidth);
+        tileGridPos.y = (int)(posOnGrid.y / inventory.ID.tileHeight);
 
         return tileGridPos;
     }
 
     public Item PickUpItem(int x, int y)
     {
-        Item selected = Player.itemSlots[x, y];
+        Item selected = inventory.itemSlots[x, y];
 
         if (selected == null) { return null; }
 
@@ -79,7 +74,7 @@ public class ItemGrid : InventoryManager
         RectTransform rTransform = pItem.GetComponent<RectTransform>();
         rTransform.SetParent(this.rectTransform);
 
-        Player.itemSlots[x, y] = pItem;
+        inventory.itemSlots[x, y] = pItem;
 
         SetTileItem(pItem, pItem.itemData.tileSize, new Vector2Int(x,y));
 
@@ -87,8 +82,8 @@ public class ItemGrid : InventoryManager
 
         Vector2 position = new Vector2();
 
-        position.x = x * inventory.id.tileWidth;
-        position.y = -(y * inventory.id.tileHeight);
+        position.x = x * inventory.ID.tileWidth;
+        position.y = -(y * inventory.ID.tileHeight);
 
         rTransform.localPosition = position;
 
@@ -101,14 +96,14 @@ public class ItemGrid : InventoryManager
         {
             for (int y = 0; y < tileSize.y; y++)
             {
-                if (Player.itemSlots[pos.x + x, pos.y + y] != null)
+                if (inventory.itemSlots[pos.x + x, pos.y + y] != null)
                 {
                     if (overlapItem == null)
                     {
-                        overlapItem = Player.itemSlots[pos.x + x, pos.y + y];
+                        overlapItem = inventory.itemSlots[pos.x + x, pos.y + y];
                     }
                         
-                    else if (overlapItem != Player.itemSlots[pos.x + x, pos.y + y])
+                    else if (overlapItem != inventory.itemSlots[pos.x + x, pos.y + y])
                         {
                             return false;
                         }
@@ -124,7 +119,7 @@ public class ItemGrid : InventoryManager
         {
             for (int y = 0; y < tileSize.y; y++)
             {
-                Player.itemSlots[gridTile.x + x, gridTile.y + y] = item;
+                inventory.itemSlots[gridTile.x + x, gridTile.y + y] = item;
             }
         }
     }
@@ -133,7 +128,7 @@ public class ItemGrid : InventoryManager
     {
         if (pos.x < 0 || pos.y < 0) { return false; }
 
-        if (pos.x >= inventory.id.gridWidth || pos.y >= inventory.id.gridHeight) { return false; }
+        if (pos.x >= inventory.ID.gridWidth || pos.y >= inventory.ID.gridHeight) { return false; }
 
         return true;
     }
@@ -152,10 +147,10 @@ public class ItemGrid : InventoryManager
 
     private void InitializeItems()
     {
-        for (int i = 0; i < inventory.id.startItems.Count; i++)
+        for (int i = 0; i < inventory.ID.startItems.Count; i++)
         {
-            Item cur = SpawnItem(inventory.id.prefab);
-            cur.Set(inventory.id.startItems[i], inventory);
+            Item cur = SpawnItem(inventory.ID.prefab);
+            cur.Set(inventory.ID.startItems[i], inventory);
             PlaceItem(cur, i, 0, ref tempOverlapItem);
         }
     }

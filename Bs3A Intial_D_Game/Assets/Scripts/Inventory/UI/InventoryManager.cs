@@ -2,11 +2,13 @@ using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
 {
+    //[HideInInspector] 
     public Inventory inventory;
 
     protected virtual void Awake()
     {
-        inventory = transform.GetComponent<Inventory>();
+        if (inventory != null) { return; }
+        inventory = GetComponent<Inventory>();
     }
 
 

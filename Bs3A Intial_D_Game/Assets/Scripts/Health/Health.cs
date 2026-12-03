@@ -3,7 +3,7 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     public HealthInfo ID;
-    public int currentHealth;
+    private int currentHealth;
 
     private void Awake()
     {
@@ -13,6 +13,11 @@ public class Health : MonoBehaviour
     private void OnEnable()
     {
         ID.events.OnDamage += Damage;
+    }
+
+    private void OnDisable()
+    {
+        ID.events.OnDamage -= Damage;
     }
 
     private void Start()

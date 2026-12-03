@@ -1,15 +1,17 @@
 using UnityEngine;
 using System;
 
+[RequireComponent(typeof(WheelCollider))]
 public class Wheel : SystemManager
 {
     public GameObject mesh;
+    [HideInInspector]
     public WheelCollider wheelCollider;
 
     public enum Axel
     {
         Front,
-        Reer
+        Rear
     }
 
     public Axel axel = Axel.Front;
@@ -25,7 +27,7 @@ public class Wheel : SystemManager
         player.ID.events.OnWheelBrake += WheelBrake;
         player.ID.events.OnWheelFriction += WheelFriction;
 
-        if (axel == Axel.Reer)
+        if (axel == Axel.Rear)
         {
             player.ID.events.OnWheelDrive += WheelDrive;
         }
@@ -42,7 +44,7 @@ public class Wheel : SystemManager
         player.ID.events.OnWheelBrake -= WheelBrake;
         player.ID.events.OnWheelFriction -= WheelFriction;
 
-        if (axel == Axel.Reer)
+        if (axel == Axel.Rear)
         {
             player.ID.events.OnWheelDrive -= WheelDrive;
         }

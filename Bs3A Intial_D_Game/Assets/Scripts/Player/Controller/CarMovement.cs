@@ -4,40 +4,37 @@ using System.Collections.Generic;
 using UnityEngine;
 using static CarMovement;
 
+[RequireComponent(typeof(Rigidbody))]
 public class CarMovement : SystemManager
 {
-    public Wheel[] wheels;
-    public float fwdAcc = 60f;
-    public float revAcc = 40f;
-    private float accerleration;
+    public float fwdAcceleration = 60f;
+    public float revAcceleration = 40f;
+    public float maxAcceleration = 200f;
 
-    public float maxAccerleration = 200f;
+    private float acceleration;
+    private float speed;
 
     public float brakeForce = 100f;
 
     public float driftStiffness = 1f;
 
-    private float speed;
-
-    public float turnSens = 1f;
-    public float maxSteerAngle = 30f;
     public AnimationCurve steeringCurve;
     private float steeringAngle;
 
     private float gasInput;
     private float steerInput;
 
-    public Transform backEnd;
-    private float isDrift;
-
     private Rigidbody rb;
-    public WheelFrictionCurve fFBase;
-    public WheelFrictionCurve sFBase;
+    private Wheel[] wheels;
+    private WheelFrictionCurve fFBase;
+    private WheelFrictionCurve sFBase;
 
     protected override void Awake()
     {
         base.Awake();
         rb = GetComponent<Rigidbody>();
+
+        wheels = GetComponentsInChildren<Wheel>();
 
         fFBase = wheels[0].wheelCollider.forwardFriction;
         sFBase = wheels[0].wheelCollider.sidewaysFriction;
@@ -62,7 +59,7 @@ public class CarMovement : SystemManager
 
     private void FixedUpdate()
     {
-        Accerlerate();
+        Accelerate();
         Drive();
         Steer();
         RotImpulse();
@@ -93,16 +90,16 @@ public class CarMovement : SystemManager
     }
 
     // calculates the accerleration
-    private float Accerlerate()
+    private float Accelerate()
     {
-        accerleration = gasInput > 0f ? fwdAcc : revAcc;
-        return Mathf.Lerp(rb.linearVelocity.magnitude, maxAccerleration, accerleration);
+        acceleration = gasInput > 0f ? fwdAcceleration : revAcceleration;
+        return Mathf.Lerp(rb.linearVelocity.magnitude, maxAcceleration, acceleration);
     }
 
     // calculates the speed for the wheels to rotate at
     private void Drive()
     {
-        player.ID.events.OnWheelDrive?.Invoke(gasInput * Accerlerate() * maxAccerleration * Time.deltaTime);
+        player.ID.events.OnWheelDrive?.Invoke(gasInput * Accelerate() * maxAcceleration * Time.deltaTime);
     }
 
     // calculates the direction to steer in

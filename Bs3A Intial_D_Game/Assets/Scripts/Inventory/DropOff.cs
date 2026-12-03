@@ -5,18 +5,18 @@ public class DropOff : MonoBehaviour
     bool collected = false;
     private void OnTriggerEnter(Collider collider)
     {
-        Player player = collider.transform.GetComponent<Player>();
-        if (player == null) { return; }
+        Inventory inv = collider.transform.GetComponent<Inventory>();
+        if (inv == null) { return; }
 
-        for (int x = 0; x < 5; x++)
+        for (int x = 0; x < inv.ID.gridWidth; x++)
         {
-            for (int y = 0; y < 5; y++)
+            for (int y = 0; y < inv.ID.gridHeight; y++)
             {
-                if (Player.itemSlots[x,y] != null)
-                { Player.itemSlots[x, y] = null; collected = true; }
+                if (inv.itemSlots[x,y] != null)
+                { inv.itemSlots[x, y] = null; collected = true; }
             }
         }
-        Debug.Log("collected = " + collected);
+        inv.ID.events.OnUpdateInventoryCount?.Invoke();
         Destroy(gameObject);
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 public class GridInteract : InventoryManager, IPointerEnterHandler, IPointerExitHandler
 {
-    public ItemGrid itemGrid;
+    private ItemGrid itemGrid;
 
     protected override void Awake()
     {
@@ -16,13 +16,13 @@ public class GridInteract : InventoryManager, IPointerEnterHandler, IPointerExit
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        inventory.id.iEvents.OnSetActiveGrid(itemGrid);
+        inventory.ID.events.OnSetActiveGrid(itemGrid);
         Debug.Log("grid = "+ itemGrid);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        inventory.id.iEvents.OnSetActiveGrid(null);
+        inventory.ID.events.OnSetActiveGrid(null);
 
     }
 
