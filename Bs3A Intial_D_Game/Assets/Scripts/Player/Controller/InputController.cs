@@ -25,4 +25,10 @@ public class InputController : SystemManager
     {
         player.ID.events.OnDriftInput?.Invoke(value.Get<float>());
     }
+
+    private void OnExit()
+    {
+        Application.Quit();
+        Debug.Log("Exit failed");
+    }
 }
